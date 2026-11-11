@@ -101,3 +101,8 @@ Idempotentlik: `vagrant provision` ni ikkinchi marta ishga tushiring, oxirida `c
 make check    # ansible-playbook --syntax-check
 make lint     # ansible-lint (production profili)
 ```
+## 🚀 Mening Loyihalarim (Portfolio)
+
+- [01. Ansible bilan Server Sozlanishi](Tasks/01-Ansible-Server-Setup/README.md)
+- [02. Docker va CI/CD (Flask ilovasi)](Tasks/02-Docker-CICD/README.md)
+- [03. Olmaliq EduMap (Interaktiv Xarita va Google Auth)](Tasks/03-Olmaliq-EduMap/README.md)
