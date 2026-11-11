@@ -1,0 +1,6 @@
+# {{ ansible_managed }}
+PermitRootLogin {{ common_ssh_permit_root_login }}
+PasswordAuthentication {{ common_ssh_password_authentication }}
+PubkeyAuthentication yes
+X11Forwarding no
+MaxAuthTries 4

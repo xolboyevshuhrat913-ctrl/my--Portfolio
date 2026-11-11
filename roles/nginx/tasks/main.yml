@@ -1,0 +1,75 @@
+---
+- name: Nginx ni o'rnatish
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Standart saytni o'chirish
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  when: nginx_remove_default_site | bool
+  notify: Reload nginx
+
+- name: Umumiy xavfsizlik sozlamalari (server_tokens off)
+  ansible.builtin.template:
+    src: security.conf.j2
+    dest: /etc/nginx/conf.d/00-security.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Sayt papkalarini yaratish
+  ansible.builtin.file:
+    path: "{{ item.root }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+  loop: "{{ nginx_sites }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Index.html qo'yish
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ item.root }}/index.html"
+    owner: www-data
+    group: www-data
+    mode: "0644"
+  loop: "{{ nginx_sites }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Virtual host konfiguratsiyalari
+  ansible.builtin.template:
+    src: vhost.conf.j2
+    dest: "/etc/nginx/sites-available/{{ item.name }}.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ nginx_sites }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify: Reload nginx
+
+- name: Virtual hostlarni yoqish (symlink)
+  ansible.builtin.file:
+    src: "/etc/nginx/sites-available/{{ item.name }}.conf"
+    dest: "/etc/nginx/sites-enabled/{{ item.name }}.conf"
+    state: link
+  loop: "{{ nginx_sites }}"
+  loop_control:
+    label: "{{ item.name }}"
+  notify: Reload nginx
+
+- name: Nginx konfiguratsiyasini tekshirish
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Nginx xizmatini yoqish va ishga tushirish
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

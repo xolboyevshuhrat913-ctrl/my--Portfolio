@@ -1,0 +1,19 @@
+---
+- name: Server sozlash (common, users, ufw, docker, nginx)
+  hosts: all
+  become: true
+
+  pre_tasks:
+    - name: Faqat Debian/Ubuntu oilasini qo'llab-quvvatlaymiz
+      ansible.builtin.assert:
+        that: ansible_os_family == "Debian"
+        fail_msg: "Bu playbook faqat Debian/Ubuntu uchun yozilgan."
+        quiet: true
+      tags: [always]
+
+  roles:
+    - { role: common, tags: [common] }
+    - { role: users, tags: [users] }
+    - { role: ufw, tags: [ufw] }
+    - { role: docker, tags: [docker] }
+    - { role: nginx, tags: [nginx] }

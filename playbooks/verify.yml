@@ -1,0 +1,53 @@
+---
+# Sozlashdan keyin natijani tekshiradi: ansible-playbook playbooks/verify.yml
+- name: Natijani tekshirish
+  hosts: all
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Servislar holatini yig'ish
+      ansible.builtin.service_facts:
+
+    - name: Docker, nginx va ssh ishlayaptimi
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['docker.service'].state == 'running'
+          - ansible_facts.services['nginx.service'].state == 'running'
+          - ansible_facts.services['ssh.service'].state == 'running'
+        quiet: true
+
+    - name: UFW holati
+      ansible.builtin.command: ufw status verbose
+      register: ufw_status
+      changed_when: false
+
+    - name: UFW faol va default siyosat deny (incoming)
+      ansible.builtin.assert:
+        that:
+          - "'Status: active' in ufw_status.stdout"
+          - "'deny (incoming)' in ufw_status.stdout"
+        quiet: true
+
+    - name: Nginx HTTP 200 qaytaradimi
+      ansible.builtin.uri:
+        url: http://localhost/
+        status_code: 200
+        return_content: true
+      register: nginx_resp
+
+    - name: Docker daemon javob beradimi
+      ansible.builtin.command: docker info --format '{{ '{{' }}.ServerVersion{{ '}}' }}'
+      register: docker_ver
+      changed_when: false
+
+    - name: Foydalanuvchilar mavjudmi
+      ansible.builtin.command: "id {{ item.name }}"
+      loop: "{{ users_managed }}"
+      loop_control:
+        label: "{{ item.name }}"
+      changed_when: false
+
+    - name: Xulosa
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: docker {{ docker_ver.stdout }}, nginx 200 OK, ufw faol"

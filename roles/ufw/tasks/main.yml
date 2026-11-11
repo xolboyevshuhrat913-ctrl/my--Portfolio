@@ -1,0 +1,34 @@
+---
+- name: UFW ni o'rnatish
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+# Avval ruxsat qoidalari, keyin default deny va yoqish: SSH uzilib qolmasligi uchun.
+- name: Ruxsat qoidalarini qo'llash
+  community.general.ufw:
+    rule: "{{ item.rule | default('allow') }}"
+    port: "{{ item.port }}"
+    proto: "{{ item.proto | default('tcp') }}"
+    comment: "{{ item.comment | default(omit) }}"
+  loop: "{{ ufw_rules }}"
+  loop_control:
+    label: "{{ item.port }}/{{ item.proto | default('tcp') }}"
+
+- name: Default siyosat (kiruvchi)
+  community.general.ufw:
+    default: "{{ ufw_default_incoming }}"
+    direction: incoming
+
+- name: Default siyosat (chiquvchi)
+  community.general.ufw:
+    default: "{{ ufw_default_outgoing }}"
+    direction: outgoing
+
+- name: Loglash darajasi
+  community.general.ufw:
+    logging: "{{ ufw_logging }}"
+
+- name: UFW ni yoqish
+  community.general.ufw:
+    state: enabled

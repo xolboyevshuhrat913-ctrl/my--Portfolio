@@ -1,0 +1,9 @@
+---
+nginx_remove_default_site: true
+
+# Har bir sayt: name, server_name, root, default_server (ixtiyoriy)
+nginx_sites:
+  - name: default-site
+    server_name: "_"
+    root: /var/www/default-site
+    default_server: true

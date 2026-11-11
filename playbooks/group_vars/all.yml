@@ -1,0 +1,44 @@
+---
+# Barcha serverlar uchun umumiy o'zgaruvchilar (rol defaults'ni bekor qiladi).
+
+# --- common ---
+common_timezone: Asia/Tashkent
+common_packages:
+  - curl
+  - git
+  - vim
+  - htop
+  - unzip
+  - ca-certificates
+  - net-tools
+
+# --- users ---
+# SSH kalitingizni shu yerga qo'ying: cat ~/.ssh/id_ed25519.pub
+users_managed:
+  - name: deploy
+    comment: "Deploy user"
+    shell: /bin/bash
+    groups: [sudo, docker]
+    sudo_nopasswd: true
+    ssh_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKuisF9mvvh+2yZ+J7bEzIgCzYx4crO7a3GKOXxpxAjP user@LAPTOP-3QP8N5SE"
+  - name: devops
+    comment: "DevOps engineer"
+    shell: /bin/bash
+    groups: [sudo, docker]
+    sudo_nopasswd: false
+    ssh_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKuisF9mvvh+2yZ+J7bEzIgCzYx4crO7a3GKOXxpxAjP user@LAPTOP-3QP8N5SE"
+
+# --- ufw ---
+ufw_rules:
+  - { port: "22",  proto: tcp, rule: allow, comment: "SSH" }
+  - { port: "80",  proto: tcp, rule: allow, comment: "HTTP" }
+  - { port: "443", proto: tcp, rule: allow, comment: "HTTPS" }
+
+# --- nginx ---
+nginx_sites:
+  - name: default-site
+    server_name: "_"
+    root: /var/www/default-site
+    default_server: true

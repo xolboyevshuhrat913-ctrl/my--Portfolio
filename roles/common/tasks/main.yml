@@ -1,0 +1,45 @@
+---
+- name: Apt keshini yangilash
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Paketlarni yangilash (ixtiyoriy)
+  ansible.builtin.apt:
+    upgrade: safe
+  when: common_upgrade_packages | bool
+
+- name: Asosiy paketlarni o'rnatish
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Hostname ni inventar nomiga moslash
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Vaqt mintaqasini o'rnatish
+  community.general.timezone:
+    name: "{{ common_timezone }}"
+
+- name: SSH xavfsizlik sozlamalari
+  when: common_ssh_harden | bool
+  block:
+    - name: Sshd_config.d papkasi mavjudligini ta'minlash
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d
+        state: directory
+        mode: "0755"
+
+    - name: SSH hardening drop-in faylini qo'yish
+      ansible.builtin.template:
+        src: 10-hardening.conf.j2
+        dest: /etc/ssh/sshd_config.d/10-hardening.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart ssh
+
+    - name: Sshd konfiguratsiyasini tekshirish
+      ansible.builtin.command: sshd -t
+      changed_when: false
