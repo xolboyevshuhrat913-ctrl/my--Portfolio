@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Olmaliq EduMap — Interaktiv Ta'lim Xaritasi</title>
+  
+  <!-- Favicon & Meta -->
+  <meta name="description" content="Olmaliq shahridagi barcha o'quv markazlari, maktablar va universitetlarning interaktiv xaritasi. Eng yaqin 3 ta markazni aniqlash, Google akkaunt bilan kirish va ma'lumotlar bazasi.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <!-- Google Identity Services (GIS) API -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ASOSIY ILOVA KONTEYNERI -->
+  <div class="app-shell">
+
+    <!-- 1. YUQORI BOSHQARUV PANELI (HEADER) -->
+    <header class="navbar">
+      <div class="nav-left">
+        <button class="mobile-toggle-btn" id="sidebarToggleBtn" aria-label="Menyuni ochish">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="brand">
+          <div class="brand-logo">
+            <span class="logo-emoji">🎓</span>
+            <span class="pulse-ring"></span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Olmaliq <span>EduMap</span></div>
+            <div class="brand-tagline">Interaktiv Ta'lim Xaritasi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tezkor Joylashuv va Qidiruv Vositalari -->
+      <div class="nav-actions">
+        <!-- Mening Joylashuvim Tugmasi -->
+        <button class="action-btn primary" id="btnGeolocate" title="GPS orqali turgan joyingizni aniqlash">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <span class="btn-text">Mening joylashuvim</span>
+        </button>
+
+        <!-- Xaritadan Joy Tanlash Tugmasi -->
+        <button class="action-btn secondary" id="btnPickLocation" title="Xarita ustiga bosib o'z joyingizni belgilang">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span class="btn-text">Xaritadan tanlash</span>
+        </button>
+
+        <!-- Mo'ljal Tanlash Dropdown -->
+        <div class="dropdown-wrapper">
+          <select id="landmarkSelect" class="landmark-select" title="Olmaliqdagi mashhur binoni tanlang">
+            <option value="">📍 Mo'ljal / Bino tanlash...</option>
+          </select>
+        </div>
+
+        <!-- Hudud ko'rsatkichi (Live stats badge) -->
+        <div class="stats-badge" id="statsBadge" title="Xaritadagi ko'rinayotgan muassasalar soni">
+          <span class="stats-icon">👁️</span>
+          <span>Hududda: <strong id="visibleCountDisplay">--</strong>/<span id="totalCountDisplay">--</span></span>
+        </div>
+
+        <!-- GOOGLE AUTHENTICATION FOYDALANUVCHI PANELI -->
+        <div class="user-auth-wrapper" id="authWrapper">
+          <!-- Kirilmagan holat: Google bilan kirish tugmasi -->
+          <button class="google-login-btn" id="btnOpenAuthModal" title="Google akkauntingiz orqali kiring">
+            <svg class="google-icon" width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span class="btn-text">Google bilan kirish</span>
+          </button>
+
+          <!-- Kirilgan holat: Profil menyusi (Avatar) -->
+          <div class="user-profile-menu" id="userProfileMenu" style="display: none;">
+            <button class="user-avatar-btn" id="btnUserMenuToggle">
+              <img id="userAvatarImg" src="" alt="Foydalanuvchi" class="user-avatar">
+              <span class="user-name-short" id="userNameShort">Foydalanuvchi</span>
+              <span class="arrow-down">▾</span>
+            </button>
+            <div class="user-dropdown-card" id="userDropdownCard">
+              <div class="user-card-header">
+                <img id="userCardAvatar" src="" class="user-card-img" alt="Avatar">
+                <div class="user-card-info">
+                  <h4 id="userCardName" class="user-card-name">--</h4>
+                  <p id="userCardEmail" class="user-card-email">--</p>
+                </div>
+              </div>
+              <div class="user-card-links">
+                <button class="user-link-item" id="btnViewFavorites">
+                  <span>❤️</span> Saqlangan markazlar (<strong id="favCountBadge">0</strong>)
+                </button>
+                <button class="user-link-item logout-link" id="btnLogout">
+                  <span>🚪</span> Tizimdan chiqish
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 2. ASOSIY MAYDON (SPLIT VIEW: SIDEBAR + XARITA) -->
+    <main class="main-content">
+
+      <!-- CHAP SIDEBAR (RO'YXAT, FILTRLAR VA ENG YAQIN MARKAZLAR) -->
+      <aside class="sidebar" id="sidebar">
+
+        <!-- A) ENG YAQIN 3 TA MARKAZ BLOKI (Maxsus xususiyat) -->
+        <section class="nearest-panel" id="nearestPanel" style="display: none;">
+          <div class="nearest-header">
+            <div class="nearest-title-wrap">
+              <span class="nearest-icon">🎯</span>
+              <div>
+                <h3 class="nearest-heading">Sizga eng yaqin 3 ta markaz</h3>
+                <p class="nearest-sub" id="userLocationLabel">Joylashuvingiz aniqlandi</p>
+              </div>
+            </div>
+            <button class="nearest-close-btn" id="btnClearNearest" title="Marshrutlarni yopish">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <div class="nearest-cards-list" id="nearestCardsList">
+            <!-- 3 ta eng yaqin markaz kartalari JS orqali joylanadi -->
+          </div>
+        </section>
+
+        <!-- B) QIDIRUV VA FILTRLAR BLOKI -->
+        <div class="search-filter-section">
+          <!-- Matnli qidiruv qatori -->
+          <div class="search-bar">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="searchInput" placeholder="Nomi, fan yoki yo'nalish bo'yicha qidiring (masalan: IELTS, Python, 1-maktab)..." autocomplete="off">
+            <button class="clear-search-btn" id="btnClearSearch" style="display: none;" title="Tozalash">×</button>
+          </div>
+
+          <!-- Kategoriya Tugmalari (Filter chips) -->
+          <div class="filter-chips-scroll">
+            <button class="chip active" data-category="all">
+              <span class="chip-icon">🌟</span> Barchasi
+            </button>
+            <button class="chip" data-category="it">
+              <span class="chip-icon">💻</span> IT & Dasturlash
+            </button>
+            <button class="chip" data-category="language">
+              <span class="chip-icon">🗣️</span> Xorijiy tillar
+            </button>
+            <button class="chip" data-category="university">
+              <span class="chip-icon">🎓</span> OTM / Universitet
+            </button>
+            <button class="chip" data-category="course">
+              <span class="chip-icon">📚</span> Fanlar & DTM
+            </button>
+            <button class="chip" data-category="school">
+              <span class="chip-icon">🏫</span> Maktab & Litsey
+            </button>
+            <button class="chip" data-category="college">
+              <span class="chip-icon">⚙️</span> Kasb-hunar
+            </button>
+            <button class="chip" data-category="sport_art">
+              <span class="chip-icon">🎨</span> Sport & San'at
+            </button>
+            <button class="chip fav-chip" data-category="favorites" id="chipFavorites" style="display: none;">
+              <span class="chip-icon">❤️</span> Saqlanganlar
+            </button>
+          </div>
+
+          <!-- Viewport Toggle & Saralash opsiyalari -->
+          <div class="filter-controls-row">
+            <!-- Drag qilganda avtomatik yangilash switch -->
+            <label class="toggle-control" title="Xaritani surganingizda faqat ko'rinib turgan hududdagi muassasalar chiqadi">
+              <input type="checkbox" id="toggleViewportOnly" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Xarita doirasida filtrlash</span>
+            </label>
+
+            <!-- Saralash -->
+            <div class="sort-select-wrapper">
+              <label for="sortSelect" class="sr-only">Saralash</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="nearest">📍 Eng yaqin</option>
+                <option value="rating">⭐ Yuqori reyting</option>
+                <option value="name">🔤 Nomi (A-Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- C) MUASSASALAR RO'YXATI -->
+        <div class="list-section">
+          <div class="list-header-info">
+            <span id="listSummaryText">Muassasalar yuklanmoqda...</span>
+            <span class="live-dot" title="Avtomatik yangilanadi"></span>
+          </div>
+
+          <div class="institutions-cards-container" id="institutionsContainer">
+            <!-- Kartalar dinamik yuklanadi -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- O'NG TOMON: INTERAKTIV XARITA -->
+      <section class="map-wrapper">
+        <div id="map" class="map-view"></div>
+
+        <!-- Xarita ustidagi boshqaruv vositalari -->
+        <div class="map-floating-controls">
+          <!-- Shaharga qaytarish tugmasi -->
+          <button class="map-float-btn" id="btnResetView" title="Olmaliq markaziga qaytarish">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="tooltip">Markazga qaytish</span>
+          </button>
+
+          <!-- Xarita qatlami (Ko'rinishi: Oddiy / Sun'iy yo'ldosh / Toza) -->
+          <button class="map-float-btn" id="btnToggleLayer" title="Xarita ko'rinishini almashtirish">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <span class="tooltip">Xarita qatlami</span>
+          </button>
+        </div>
+
+        <!-- Xarita surganda chiqadigan bildirishnoma (Toast Pill) -->
+        <div class="map-viewport-toast" id="viewportToast">
+          <span class="toast-pulse"></span>
+          <span id="viewportToastText">Hudud yangilandi</span>
+        </div>
+
+        <!-- Xarita tanlash holati bo'yicha ko'rsatma banneri -->
+        <div class="picking-mode-banner" id="pickingBanner" style="display: none;">
+          <div class="picking-content">
+            <span class="picking-icon">🎯</span>
+            <span class="picking-text">Xaritada o'zingiz xohlagan nuqtaga bosing! Eng yaqin 3 ta markaz hisoblab beriladi.</span>
+            <button class="picking-cancel-btn" id="btnCancelPick">Bekor qilish</button>
+          </div>
+        </div>
+
+        <!-- Xarita ranglar yo'riqnomasi (Legend) -->
+        <div class="map-legend" id="mapLegend">
+          <div class="legend-header" id="legendToggle">
+            <span class="legend-title">Ranglar yo'riqnomasi</span>
+            <span class="legend-arrow">▾</span>
+          </div>
+          <div class="legend-body" id="legendBody">
+            <div class="legend-item"><span class="legend-dot dot-university"></span> OTM & Universitetlar</div>
+            <div class="legend-item"><span class="legend-dot dot-course"></span> IT & O'quv markazlar</div>
+            <div class="legend-item"><span class="legend-dot dot-language"></span> Xorijiy tillar (IELTS)</div>
+            <div class="legend-item"><span class="legend-dot dot-school"></span> Maktab & Litseylar</div>
+            <div class="legend-item"><span class="legend-dot dot-college"></span> Kasb-hunar & Texnikum</div>
+            <div class="legend-item"><span class="legend-dot dot-user"></span> Sizning joylashuvingiz</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 3. BATAFSIL MA'LUMOT OYNASI (SLIDE-OVER MODAL / DRAWER) -->
+    <div class="details-drawer-overlay" id="drawerOverlay">
+      <div class="details-drawer" id="detailsDrawer">
+        <button class="drawer-close-btn" id="btnDrawerClose" aria-label="Yopish">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="drawer-content" id="drawerContent">
+          <!-- Kontent JavaScript orqali joylanadi -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. GOOGLE AUTH MODAL (KIRISH VA RO'YXATDAN O'TISH) -->
+    <div class="auth-modal-overlay" id="authModalOverlay" style="display: none;">
+      <div class="auth-modal-box">
+        <button class="auth-modal-close" id="btnAuthModalClose">&times;</button>
+        <div class="auth-modal-header">
+          <div class="auth-logo-icon">🎓</div>
+          <h3 class="auth-title">Olmaliq EduMap ga kirish</h3>
+          <p class="auth-subtitle">O'zingizning Google hisobingiz orqali ro'yxatdan o'ting va sevimlilarni saqlang</p>
+        </div>
+
+        <!-- O'zining haqiqiy Google akkauntini kiritish formasi -->
+        <form class="custom-google-form" id="customGoogleForm" onsubmit="handleCustomGoogleSubmit(event)">
+          <div class="input-field-group">
+            <label for="customGoogleEmail">Google emailingiz:</label>
+            <div class="input-with-icon">
+              <svg class="field-icon-svg" width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+              <input type="email" id="customGoogleEmail" placeholder="masalan: sizningnomingiz@gmail.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="input-field-group">
+            <label for="customGoogleName">Ism-familiyangiz:</label>
+            <div class="input-with-icon">
+              <span class="field-icon-emoji">👤</span>
+              <input type="text" id="customGoogleName" placeholder="masalan: Sardor Rahimov" required autocomplete="name">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-custom-google-submit" id="btnCustomGoogleSubmit">
+            <svg class="google-icon" width="18" height="18" viewBox="0 0 24 24"><path fill="#ffffff" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#ffffff" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#ffffff" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#ffffff" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+            <span>O'z Google hisobim bilan kirish</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>YOKI BIR BOSISHDA SINASH</span>
+        </div>
+
+        <!-- 1-bosishda tezkor sinov tugmasi (Localhost uchun) -->
+        <div class="demo-login-group">
+          <button class="demo-login-btn" onclick="loginWithDemoGoogle(0)">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=60&auto=format&fit=crop&q=80" class="demo-avatar" alt="Avatar">
+            <div class="demo-info">
+              <span class="demo-name">Abdurashid Karimov (Google)</span>
+              <span class="demo-email">abdurashid.karimov@gmail.com</span>
+            </div>
+            <span class="demo-arrow">→</span>
+          </button>
+
+          <button class="demo-login-btn" onclick="loginWithDemoGoogle(1)">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&auto=format&fit=crop&q=80" class="demo-avatar" alt="Avatar">
+            <div class="demo-info">
+              <span class="demo-name">Malika Usmonova (Google)</span>
+              <span class="demo-email">malika.usmonova@gmail.com</span>
+            </div>
+            <span class="demo-arrow">→</span>
+          </button>
+        </div>
+
+        <div class="auth-footer-note">
+          🔒 Ma'lumotlaringiz xavfsiz SQLite ma'lumotlar bazasida saqlanadi.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Ma'lumotlar bazasi (Frontend fallback) -->
+  <script src="data.js"></script>
+  
+  <!-- Asosiy Mantiqiy Ilova -->
+  <script src="app.js"></script>
+
+</body>
+</html>

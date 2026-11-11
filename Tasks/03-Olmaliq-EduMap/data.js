@@ -1,0 +1,685 @@
+/**
+ * Olmaliq EduMap - Ta'lim muassasalari ma'lumotlar bazasi
+ * Olmaliq shahri (Toshkent viloyati)
+ * Har bir soha aniq toifalarga ajratilgan:
+ * - it: Faqat IT, dasturlash va robototexnika markazlari
+ * - language: Xorijiy tillar va IELTS
+ * - course: Abituriyent va fanlar kurslari (DTM)
+ * - university: Universitet va OTMlar
+ * - school: Umumta'lim maktablari va litseylar
+ * - college: Kasb-hunar va texnikumlar
+ * - sport_art: Sport va musiqa maktablari
+ */
+
+const OLMALIQ_EDUCATIONAL_DATA = [
+  // =========================================================================
+  // 1. IT VA DASTURLASH MARKAZLARI (FAAQAT IT, DASTURLASH VA ROBOTOTEXNIKA)
+  // =========================================================================
+  {
+    id: "itech-academy-olmaliq",
+    name: "iTech Academy — Zamonaviy IT & Dasturlash Akademiyasi",
+    category: "it",
+    categoryName: "IT & Dasturlash",
+    badge: "Top IT Akademiya",
+    lat: 40.850500,
+    lng: 69.601200,
+    address: "Olmaliq shahri, Amir Temur shoh ko'chasi, 34-uy",
+    landmark: "Markaziy xiyobon, Oydin savdo majmuasi yaqinida",
+    phone: "+998 90 820-20-30",
+    workHours: "08:30 — 21:00 (Har kuni)",
+    rating: 5.0,
+    reviewsCount: 215,
+    type: "Xususiy IT Akademiya",
+    priceRange: "350 000 — 650 000 so'm / oy",
+    directions: [
+      "Frontend (HTML, CSS, JavaScript, React)",
+      "Backend (Python, Django, PostgreSQL)",
+      "Robototexnika va Arduino (Lego Mindstorms, Robotlar)",
+      "Grafik dizayn (Figma, Photoshop, Illustrator)",
+      "Kompyuter savodxonligi (Boshlang'ich IT)",
+      "Kiberxavfsizlik va Tarmoq asoslari"
+    ],
+    description: "Olmaliqdagi eng ilg'or axborot texnologiyalari akademiyasi. O'quvchilarga xalqaro standartda dasturlash va robototexnika o'rgatiladi hamda LMS tizimi orqali nazorat qilinadi.",
+    telegram: "@itech_academy_olmaliq",
+    instagram: "@itech_academy_uz",
+    features: ["LMS elektron tizim", "Coworking va bepul Wi-Fi", "Kuchli noutbuklar", "Xalqaro sertifikat", "Mentorlik ko'magi"],
+    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "it-park-olmaliq",
+    name: "IT Park Olmaliq IT Markazi",
+    category: "it",
+    categoryName: "IT & Dasturlash",
+    badge: "Davlat Ko'magidagi IT Markaz",
+    lat: 40.846500,
+    lng: 69.602800,
+    address: "Olmaliq shahri, Ma'rifat ko'chasi, 8-uy",
+    landmark: "Metallurglar madaniyat saroyi ro'parasi",
+    phone: "+998 90 123-45-67",
+    workHours: "08:00 — 21:00 (Har kuni)",
+    rating: 4.9,
+    reviewsCount: 198,
+    type: "IT Park Filiali",
+    priceRange: "300 000 — 600 000 so'm / oy",
+    directions: [
+      "Web Dasturlash (Full-Stack)",
+      "Python va Sun'iy intellekt (AI) asoslari",
+      "Mobil ilovalar yaratish (Flutter)",
+      "Robototexnika va Konstruktorlik",
+      "3D Modellashtirish va Animatsiya"
+    ],
+    description: "O'zbekiston IT Park tizimidagi innovatsion IT ta'lim markazi. Xalqaro loyihalarda ishlash va frilans orqali daromad topish imkoniyati.",
+    telegram: "@itpark_olmaliq",
+    instagram: "@itpark_olmaliq",
+    features: ["A'zo kompaniyalarda amaliyot", "Coworking", "Musobaqa va Hakatonlar", "Sertifikat"],
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "everest-olmaliq",
+    name: "Everest IT & Digital Academy",
+    category: "it",
+    categoryName: "IT & Dasturlash",
+    badge: "IT & Raqamli Kasblar",
+    lat: 40.860100,
+    lng: 69.604500,
+    address: "Olmaliq shahri, Navoiy ko'chasi, 44-uy",
+    landmark: "Raduga savdo markazi yaqinida",
+    phone: "+998 93 300-44-55",
+    workHours: "09:00 — 21:00 (Du — Sha)",
+    rating: 4.8,
+    reviewsCount: 128,
+    type: "Xususiy",
+    priceRange: "350 000 — 550 000 so'm / oy",
+    directions: [
+      "Frontend dasturlash (React, Vue)",
+      "Grafik va UI/UX Dizayn",
+      "SMM va Raqamli marketing",
+      "Python Data Science asoslari",
+      "Bolalar uchun Scratch dasturlash"
+    ],
+    description: "Zamonaviy raqamli kasblarga yo'naltirilgan zamonaviy o'quv dasturlari va portfolio bilan ishga joylashish imkoniyati.",
+    telegram: "@everest_olmaliq",
+    instagram: "@everest_academy_uz",
+    features: ["Portfolio yaratish", "Frilans buyurtmalar olish", "Kofebreyk zonasi"],
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "alfa-robotics-olmaliq",
+    name: "Alfa Robototexnika & STEM Markazi",
+    category: "it",
+    categoryName: "IT & Dasturlash",
+    badge: "Robototexnika & Bolalar IT",
+    lat: 40.841500,
+    lng: 69.607800,
+    address: "Olmaliq shahri, Toshkent ko'chasi, 7-uy",
+    landmark: "MISiS orqa tomoni",
+    phone: "+998 91 166-77-88",
+    workHours: "09:00 — 19:00 (Du — Sha)",
+    rating: 4.9,
+    reviewsCount: 184,
+    type: "Xususiy",
+    priceRange: "280 000 — 450 000 so'm / oy",
+    directions: [
+      "Lego Education & Robototexnika (5-14 yosh)",
+      "Arduino va Mikrokontrollerlar (Robot yasash)",
+      "Bolalar uchun Dasturlash (Scratch, Kodu)",
+      "3D Printerda modellashtirish",
+      "Mental arifmetika va mantiq"
+    ],
+    description: "Bolalarga robot yasash, dasturlash va muhandislik tafakkurini amaliy usulda o'rgatuvchi yetakchi robototexnika markazi.",
+    telegram: "@alfarobotics_olmaliq",
+    instagram: "@alfa_robotics_uz",
+    features: ["Haqiqiy robot to'plamlari", "Xalqaro olimpiada tayyorgarligi", "Sensor xonalar"],
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "coders-club-olmaliq",
+    name: "Coders Club IT Markazi",
+    category: "it",
+    categoryName: "IT & Dasturlash",
+    badge: "Dasturlash Kurslari",
+    lat: 40.854500,
+    lng: 69.598000,
+    address: "Olmaliq shahri, Metallurglar shoh ko'chasi, 19-uy",
+    landmark: "Shahar Markaziy Pochta ro'parasi",
+    phone: "+998 97 111-22-33",
+    workHours: "09:00 — 20:30 (Har kuni)",
+    rating: 4.8,
+    reviewsCount: 92,
+    type: "Xususiy",
+    priceRange: "300 000 — 500 000 so'm / oy",
+    directions: [
+      "Python Dasturlash tili",
+      "Web saytlar yaratish (HTML, CSS, JS)",
+      "Telegram Botlar yaratish",
+      "Kompyuter savodxonligi va Ofis dasturlari",
+      "Kiberxavfsizlik asoslari"
+    ],
+    description: "Dasturlashni 0 dan boshlab erkin loyihalar yaratish darajasigacha o'rgatuvchi amaliy IT klubi.",
+    telegram: "@coders_olmaliq",
+    instagram: "@coders_club_uz",
+    features: ["Har darsda amaliyot", "Sertifikat", "Shaxsiy kompyuterlar bilan ta'minlangan"],
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80"
+  },
+
+  // =========================================================================
+  // 2. XORアンIY TILLAR VA IELTS MARKAZLARI
+  // =========================================================================
+  {
+    id: "cambridge-olmaliq",
+    name: "Cambridge Learning Center Olmaliq",
+    category: "language",
+    categoryName: "Xorijiy tillar",
+    badge: "IELTS & Ingliz tili",
+    lat: 40.848200,
+    lng: 69.598500,
+    address: "Olmaliq shahri, Amir Temur shoh ko'chasi, 22-uy",
+    landmark: "Oydin savdo majmuasi yonida",
+    phone: "+998 71 200-11-99",
+    workHours: "08:00 — 20:30 (Du — Sha)",
+    rating: 4.9,
+    reviewsCount: 265,
+    type: "Xususiy",
+    priceRange: "400 000 — 600 000 so'm / oy",
+    directions: [
+      "IELTS 7.5+ tayyorlov",
+      "General English (Beginner — Advanced)",
+      "Speaking Club (Native Speaker bilan)",
+      "Kids English",
+      "Pre-IELTS intensiv kursi"
+    ],
+    description: "IELTS va mukammal ingliz tili sohasida O'zbekistondagi eng mashhur ta'lim tarmog'ining Olmaliq filiali.",
+    telegram: "@cambridge_olmaliq",
+    instagram: "@cambridge_almalyk",
+    features: ["Mock IELTS imtihonlari", "Native speaker ustozlar", "Bepul kutubxona", "Zamonaviy shinam xonalar"],
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "fast-edu-olmaliq",
+    name: "Fast Education Olmaliq filiali",
+    category: "language",
+    categoryName: "Xorijiy tillar",
+    badge: "Til Markazi",
+    lat: 40.844100,
+    lng: 69.604200,
+    address: "Olmaliq shahri, Bo'ston ko'chasi, 15-uy",
+    landmark: "Shahar Markaziy pochta yaqinida",
+    phone: "+998 97 750-10-20",
+    workHours: "08:30 — 20:00 (Du — Sha)",
+    rating: 4.7,
+    reviewsCount: 190,
+    type: "Xususiy",
+    priceRange: "300 000 — 480 000 so'm / oy",
+    directions: [
+      "Ingliz tili (CEFR & IELTS)",
+      "Rus tili (So'zlashuv va grammatika)",
+      "Pre-IELTS kursi",
+      "Koreys tili (Topik I-II)",
+      "Kids English"
+    ],
+    description: "Qisqa muddatda xorijiy tillarni erkin so'zlashish darajasida o'rgatuvchi nufuzli o'quv markazi.",
+    telegram: "@fastedu_olmaliq",
+    instagram: "@fasteducation_olmaliq",
+    features: ["Har oy natija sinovi", "Malakali pedagoglar", "Kichik guruhlar (10-12 kishi)"],
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "target-olmaliq",
+    name: "Target School (Sharq tillari markazi)",
+    category: "language",
+    categoryName: "Xorijiy tillar",
+    badge: "Sharq tillari & Viza",
+    lat: 40.849500,
+    lng: 69.601000,
+    address: "Olmaliq shahri, Oydin ko'chasi, 19-uy",
+    landmark: "Shahar Markaziy poliklinikasi ro'parasi",
+    phone: "+998 90 999-88-77",
+    workHours: "08:30 — 19:30 (Du — Sha)",
+    rating: 4.7,
+    reviewsCount: 96,
+    type: "Xususiy",
+    priceRange: "350 000 — 500 000 so'm / oy",
+    directions: [
+      "Koreys tili (EPS-TOPIK va TOPIK 1-4)",
+      "Yapon tili (JLPT N5-N3)",
+      "Xitoy tili (HSK 1-3)",
+      "Turk tili (TÖMER)",
+      "Koreyada grant asosida o'qish dasturlari"
+    ],
+    description: "Koreya, Yaponiya va Xitoy oliygohlarida grant yutish va xorijda ishlash vizasi uchun ixtisoslashgan til markazi.",
+    telegram: "@target_korean_olmaliq",
+    instagram: "@target_olmaliq",
+    features: ["Viza olishga amaliy yordam", "Xorijiy ustozlar", "Topik mock testlar"],
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=80"
+  },
+
+  // =========================================================================
+  // 3. FANLAR VA DTM ABITURIYENT KURSLARI
+  // =========================================================================
+  {
+    id: "regent-olmaliq",
+    name: "Regent Academy O'quv Markazi",
+    category: "course",
+    categoryName: "Fanlar & DTM",
+    badge: "DTM & Abituriyent",
+    lat: 40.853200,
+    lng: 69.596100,
+    address: "Olmaliq shahri, Metallurglar ko'chasi, 31-uy",
+    landmark: "1-maktab orqa tomoni",
+    phone: "+998 94 404-50-60",
+    workHours: "08:00 — 19:30 (Du — Sha)",
+    rating: 4.8,
+    reviewsCount: 142,
+    type: "Xususiy",
+    priceRange: "300 000 — 500 000 so'm / oy",
+    directions: [
+      "Matematika (DTM va Milliy sertifikat)",
+      "Fizika intensiv",
+      "Kimyo va Biologiya (Tibbiyot yo'nalishi)",
+      "Tarix va Ona tili",
+      "Prezident va Al-Xorazmiy maktablariga tayyorlov"
+    ],
+    description: "Abituriyentlarni OTMlarga 100% kafolatli tayyorlash bo'yicha kuchli repetitorlik akademiyasi.",
+    telegram: "@regent_academy_olmaliq",
+    instagram: "@regent_academy",
+    features: ["Haftalik DTM blok testlar", "Tajribali repetitorlar", "Ota-onalar bilan haftalik hisobot"],
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "ziyo-nur-olmaliq",
+    name: "Ziyo Nur Tibbiyot & Tabiiy Fanlar Markazi",
+    category: "course",
+    categoryName: "Fanlar & DTM",
+    badge: "Tibbiyot & Biologiya",
+    lat: 40.865400,
+    lng: 69.589200,
+    address: "Olmaliq shahri, Ibn Sino ko'chasi, 3-uy",
+    landmark: "Markaziy Shifoxona hududi",
+    phone: "+998 90 456-78-90",
+    workHours: "08:00 — 19:00 (Du — Sha)",
+    rating: 4.8,
+    reviewsCount: 88,
+    type: "Xususiy",
+    priceRange: "300 000 — 500 000 so'm / oy",
+    directions: [
+      "Biologiya (DTM va olimpiada)",
+      "Kimyo (DTM va tibbiyot kollejlari)",
+      "Ona tili va adabiyot",
+      "Hamshiralik va birinchi yordam kurslari"
+    ],
+    description: "Toshkent Tibbiyot Akademiyasi va boshqa tibbiyot OTMlariga kirmoqchi bo'lgan yoshlar uchun professional tayyorgarlik maskani.",
+    telegram: "@ziyonur_med",
+    instagram: "@ziyonur_edu",
+    features: ["Haqiqiy anatomik maketlar", "Mikroskop ostida amaliy darslar", "DTM test bazasi"],
+    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&auto=format&fit=crop&q=80"
+  },
+
+  // =========================================================================
+  // 4. OTM VA UNIVERSITETLAR
+  // =========================================================================
+  {
+    id: "tdtu-olmaliq",
+    name: "Toshkent Davlat Texnika Universiteti (TDTU) Olmaliq filiali",
+    category: "university",
+    categoryName: "OTM / Universitet",
+    badge: "Davlat OTM",
+    lat: 40.868087,
+    lng: 69.593798,
+    address: "Olmaliq shahri, Amir Temur ko'chasi, 56-uy",
+    landmark: "Toshkent-Olmaliq trassasi kirish qismi",
+    phone: "+998 70 613-24-50",
+    workHours: "08:30 — 17:30 (Du — Sha)",
+    rating: 4.8,
+    reviewsCount: 238,
+    type: "Davlat",
+    priceRange: "Davlat granti va to'lov-kontrakt",
+    directions: [
+      "Konchilik ishi",
+      "Metallurgiya",
+      "Texnologik mashinalar va jihozlar",
+      "Kimyoviy texnologiya",
+      "Elektr energetikasi",
+      "Avtomatlashtirish va boshqaruv"
+    ],
+    description: "Olmaliq kon-metallurgiya kombinati (OKMK) uchun yuqori malakali muhandis-texnik kadrlarni tayyorlovchi yetakchi oliy ta'lim muassasasi.",
+    telegram: "@tdtu_olmaliq_rasmiy",
+    instagram: "@tdtu_olmaliq",
+    features: ["Zamonaviy laboratoriyalar", "OKMKda amaliyot", "Talabalar yotoqxonasi", "Sport majmuasi"],
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "misis-olmaliq",
+    name: "\"MISiS\" Milliy texnologik tadqiqotlar universiteti Olmaliq filiali",
+    category: "university",
+    categoryName: "OTM / Universitet",
+    badge: "Xalqaro OTM",
+    lat: 40.842274,
+    lng: 69.609331,
+    address: "Olmaliq shahri, Sharof Rashidov ko'chasi, 1-uy",
+    landmark: "Koinon mahallasi, OKMK bosh binosi yaqinida",
+    phone: "+998 70 614-41-24",
+    workHours: "09:00 — 18:00 (Du — Sha)",
+    rating: 4.9,
+    reviewsCount: 312,
+    type: "Xalqaro / Davlat",
+    priceRange: "Grant va to'lov-shartnoma",
+    directions: [
+      "Metallurgiya",
+      "Tog'-kon ishi",
+      "Iqtisodiyot va menejment",
+      "Materialshunoslik",
+      "Axborot tizimlari va texnologiyalari"
+    ],
+    description: "Rossiya Federatsiyasining nufuzli MISiS universitetining Olmaliqdagi zamonaviy filiali. Talabalarga xalqaro standartdagi diplom beriladi.",
+    telegram: "@misis_olmaliq",
+    instagram: "@misis_almalyk",
+    features: ["Rossiya diplomi", "Yuqori texnologiyali laboratoriyalar", "Xalqaro professorlar", "Chet elda stajirovka"],
+    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "tkti-olmaliq",
+    name: "Toshkent Kimyo-Texnologiya Instituti (TKTI) Maxsus fakulteti",
+    category: "university",
+    categoryName: "OTM / Universitet",
+    badge: "Davlat OTM",
+    lat: 40.852500,
+    lng: 69.601500,
+    address: "Olmaliq shahri, Mirzo Ulug'bek ko'chasi, 14-uy",
+    landmark: "Shahar Markaziy xiyoboni",
+    phone: "+998 70 612-88-15",
+    workHours: "08:30 — 17:00 (Du — Sha)",
+    rating: 4.6,
+    reviewsCount: 145,
+    type: "Davlat",
+    priceRange: "Grant va to'lov-kontrakt",
+    directions: [
+      "Noorganik moddalar kimyoviy texnologiyasi",
+      "Nodir va tarqoq metallar kimyosi",
+      "Sanoat ekologiyasi",
+      "Biotexnologiya"
+    ],
+    description: "Olmaliq hududidagi yirik kimyo va metallurgiya korxonalari uchun kimyogar-muhandislar tayyorlash markazi.",
+    telegram: "@tkti_olmaliq",
+    instagram: "@tkti_almalyk",
+    features: ["Kimyoviy tahlil laboratoriyasi", "Amaliyot kafedralari", "Kutubxona"],
+    image: "https://images.unsplash.com/photo-1562774053-701939374585?w=600&auto=format&fit=crop&q=80"
+  },
+
+  // =========================================================================
+  // 5. MAKTABLAR VA LITSEYLAR
+  // =========================================================================
+  {
+    id: "maktab-1",
+    name: "1-sonli ixtisoslashtirilgan davlat umumta'lim maktabi",
+    category: "school",
+    categoryName: "Maktablar",
+    badge: "Davlat maktabi",
+    lat: 40.862539,
+    lng: 69.606564,
+    address: "Olmaliq shahri, Maktab ko'chasi, 12-uy",
+    landmark: "5/1 kichik tuman",
+    phone: "+998 70 612-45-10",
+    workHours: "08:00 — 17:00 (Du — Sha)",
+    rating: 4.7,
+    reviewsCount: 154,
+    type: "Davlat",
+    priceRange: "Bepul (Davlat ta'limi)",
+    directions: [
+      "Aniq fanlar (Matematika, Fizika)",
+      "Ingliz tili chuqurlashtirilgan",
+      "Boshlang'ich ta'lim",
+      "Informatika va IT to'garaklari"
+    ],
+    description: "Olmaliqdagi eng nufuzli maktablardan biri. O'quvchilari shahar va respublika fan olimpiadalarida muntazam g'olib bo'lishadi.",
+    telegram: "@maktab1_olmaliq",
+    instagram: "@maktab1_official",
+    features: ["Zamonaviy kompyuter sinflari", "Katta futbol stadioni", "Oshxona", "Elektron kundalik tizimi"],
+    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "maktab-2",
+    name: "2-sonli umumiy o'rta ta'lim maktabi",
+    category: "school",
+    categoryName: "Maktablar",
+    badge: "Davlat maktabi",
+    lat: 40.870483,
+    lng: 69.609484,
+    address: "Olmaliq shahri, Mustaqillik ko'chasi, 78-uy",
+    landmark: "5/2 kichik tuman, Bog' ko'chasi burchagi",
+    phone: "+998 70 612-30-22",
+    workHours: "08:00 — 17:30 (Du — Sha)",
+    rating: 4.5,
+    reviewsCount: 118,
+    type: "Davlat",
+    priceRange: "Bepul",
+    directions: [
+      "Umumiy o'rta ta'lim (1-11 sinflar)",
+      "Rus tili va Adabiyoti",
+      "Tabiiy fanlar (Kimyo, Biologiya)",
+      "Mehnat va kasbga yo'naltirish"
+    ],
+    description: "Katta tajribaga ega pedagoglar jamoasi, zamonaviy shart-sharoitlarga ega keng hududli maktab.",
+    telegram: "@maktab2_olmaliq",
+    instagram: "@2_maktab_olmaliq",
+    features: ["Faollar zali", "Sport zali", "STEAM laboratoriyasi"],
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "maktab-16",
+    name: "16-sonli umumiy o'rta ta'lim maktabi",
+    category: "school",
+    categoryName: "Maktablar",
+    badge: "Davlat maktabi",
+    lat: 40.841757,
+    lng: 69.603476,
+    address: "Olmaliq shahri, Ma'rifat ko'chasi, 25-uy",
+    landmark: "Metallurg stadioni yon tomoni",
+    phone: "+998 70 614-18-90",
+    workHours: "08:00 — 17:00 (Du — Sha)",
+    rating: 4.6,
+    reviewsCount: 135,
+    type: "Davlat",
+    priceRange: "Bepul",
+    directions: [
+      "Ona tili va chet tillari",
+      "Aniq fanlar",
+      "Jismoniy tarbiya va sport seksiyalari",
+      "Musiqa va tasviriy san'at"
+    ],
+    description: "Sport va san'at to'garaklari kuchli rivojlangan, shahar markaziga yaqin nufuzli maktab.",
+    telegram: "@maktab16_olmaliq",
+    instagram: "@16_maktab_almalyk",
+    features: ["Sun'iy qoplamali maydon", "Faol to'garaklar", "Zamonaviy kutubxona"],
+    image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "maktab-20",
+    name: "20-sonli ixtisoslashtirilgan davlat maktabi",
+    category: "school",
+    categoryName: "Maktablar",
+    badge: "Ixtisoslashtirilgan",
+    lat: 40.869128,
+    lng: 69.582578,
+    address: "Olmaliq shahri, G'alaba ko'chasi, 4-uy",
+    landmark: "Toshkent yo'nalishi kirish qismi",
+    phone: "+998 70 613-05-18",
+    workHours: "08:00 — 17:00 (Du — Sha)",
+    rating: 4.7,
+    reviewsCount: 94,
+    type: "Davlat",
+    priceRange: "Bepul",
+    directions: [
+      "Xorijiy tillar (Ingliz, Nemis)",
+      "Informatika va axborot texnologiyalari",
+      "Matematika chuqurlashtirilgan",
+      "Prezident maktabi tizimi elementlari"
+    ],
+    description: "O'quvchilari til sertifikatlariga ega bo'lgan va xalqaro tanlovlarda ishtirok etadigan ilg'or maktab.",
+    telegram: "@maktab20_olmaliq",
+    instagram: "@20maktab_olmaliq",
+    features: ["Lingafon xonasi", "Smart doskalar", "Keng sport zali"],
+    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "litsey-tdtu",
+    name: "TDTU Olmaliq filiali qoshidagi Akademik Litsey",
+    category: "school",
+    categoryName: "Maktablar",
+    badge: "Akademik Litsey",
+    lat: 40.865900,
+    lng: 69.596000,
+    address: "Olmaliq shahri, Konchilar ko'chasi, 10-uy",
+    landmark: "TDTU bosh binosi yaqinida",
+    phone: "+998 70 613-77-20",
+    workHours: "08:30 — 16:30 (Du — Sha)",
+    rating: 4.8,
+    reviewsCount: 160,
+    type: "Davlat litseyi",
+    priceRange: "Bepul (Imtihon asosida qabul)",
+    directions: [
+      "Aniq fanlar (Texnika yo'nalishi)",
+      "Tabiiy fanlar (Kimyo-metallurgiya)",
+      "Xorijiy filologiya"
+    ],
+    description: "Universitetga kirish darajasi 90%+ bo'lgan shahar miqyosidagi eng kuchli akademik litseylardan biri.",
+    telegram: "@tdtu_litsey_olmaliq",
+    instagram: "@litsey_tdtu_almalyk",
+    features: ["OTM professor-o'qituvchilari dars beradi", "Yotoqxona", "Maxsus laboratoriyalar"],
+    image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop&q=80"
+  },
+
+  // =========================================================================
+  // 6. KASB-HUNAR VA TEXNIKUMLAR
+  // =========================================================================
+  {
+    id: "texnikum-kon-metallurgiya",
+    name: "Olmaliq Kon-metallurgiya Texnikumi",
+    category: "college",
+    categoryName: "Kasb-hunar & Texnikum",
+    badge: "Professional ta'lim",
+    lat: 40.845500,
+    lng: 69.614500,
+    address: "Olmaliq shahri, Sharof Rashidov ko'chasi, 28-uy",
+    landmark: "OKMK Zavod yo'li",
+    phone: "+998 70 614-02-33",
+    workHours: "08:30 — 16:30 (Du — Sha)",
+    rating: 4.6,
+    reviewsCount: 178,
+    type: "Davlat",
+    priceRange: "Davlat granti va to'lov-shartnoma",
+    directions: [
+      "Foydali qazilmalarni boyitish",
+      "Metallurgiya ishlab chiqarishi",
+      "Kon elektromexanikasi",
+      "Payvandlash texnologiyalari",
+      "Sanoat korxonalari hisobi"
+    ],
+    description: "OKMK korxonalariga to'g'ridan-to'g'ri ishga joylashish kafolati bo'lgan mutaxassislarni tayyorlovchi asosiy baza.",
+    telegram: "@okmk_texnikumi",
+    instagram: "@texnikum_olmaliq",
+    features: ["Ishlab chiqarish amaliyoti", "Stipendiya", "OKMKda bandlik kafolati"],
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "kasb-hunar-1",
+    name: "Olmaliq 1-son Kasb-hunar maktabi",
+    category: "college",
+    categoryName: "Kasb-hunar & Texnikum",
+    badge: "Kasb-hunar",
+    lat: 40.838500,
+    lng: 69.601200,
+    address: "Olmaliq shahri, Chimbuloq ko'chasi, 3-uy",
+    landmark: "Janubiy sanoat zonasi yaqinida",
+    phone: "+998 70 615-11-40",
+    workHours: "08:30 — 16:00 (Du — Sha)",
+    rating: 4.4,
+    reviewsCount: 82,
+    type: "Davlat",
+    priceRange: "Bepul (Davlat ko'magida)",
+    directions: [
+      "Avtomobillarni ta'mirlash chilangari",
+      "Elektr montyorligi",
+      "Tikuvchilik va liboslar dizayni",
+      "Oshpazlik va qandolatchilik san'ati"
+    ],
+    description: "Zamonaviy amaliy kasblarni 9 va 11-sinf bitiruvchilariga bepul o'rgatuvchi davlat kasb-hunar maskani.",
+    telegram: "@kasbhunar1_olmaliq",
+    instagram: "@1kasbhunar_olmaliq",
+    features: ["Ustaxonalar", "Bepul tushlik", "Diplom va kasbiy guvohnoma"],
+    image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=600&auto=format&fit=crop&q=80"
+  },
+
+  // =========================================================================
+  // 7. SPORT VA SAN'AT MAKTABLARI (IT DAN ALOHIDA!)
+  // =========================================================================
+  {
+    id: "musiqa-sanat-1",
+    name: "Olmaliq shahar 1-son Bolalar Musiqa va San'at Maktabi",
+    category: "sport_art",
+    categoryName: "Sport & San'at",
+    badge: "Musiqa & San'at",
+    lat: 40.846198,
+    lng: 69.603838,
+    address: "Olmaliq shahri, Ma'rifat ko'chasi, 6-uy",
+    landmark: "Metallurglar madaniyat saroyi majmuasi",
+    phone: "+998 70 614-22-19",
+    workHours: "09:00 — 18:00 (Du — Sha)",
+    rating: 4.9,
+    reviewsCount: 140,
+    type: "Davlat / Maxsus",
+    priceRange: "Imtiyozli oylik to'lov",
+    directions: [
+      "Fortepiano va Skripka",
+      "Milliy cholg'ular (Rubob, Dutor, Doira, Nay)",
+      "Estrada va an'anaviy xonandalik",
+      "Tasviriy va amaliy san'at",
+      "Xoreografiya va Raqs"
+    ],
+    description: "Shahardagi eng katta musiqa maskani. O'quvchilari respublika va xalqaro ijodiy ko'riklarda faxrli o'rinlarni egallab kelmoqda.",
+    telegram: "@musiqa_maktabi1_olmaliq",
+    instagram: "@1musiqa_sanat_almalyk",
+    features: ["Konsert zali", "Ovoz yozish studiyasi", "Royal va musiqa asboblari"],
+    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    id: "sport-maktab-bosm",
+    name: "Olmaliq Bolalar va O'smirlar Sport Maktabi (BO'SM)",
+    category: "sport_art",
+    categoryName: "Sport & San'at",
+    badge: "Sport Maktabi",
+    lat: 40.844933,
+    lng: 69.600629,
+    address: "Olmaliq shahri, Ma'rifat ko'chasi, 4-uy",
+    landmark: "Metallurg stadioni sport majmuasi",
+    phone: "+998 70 614-55-11",
+    workHours: "07:30 — 20:00 (Du — Ya)",
+    rating: 4.8,
+    reviewsCount: 175,
+    type: "Davlat Sport Maktabi",
+    priceRange: "Bepul va imtiyozli",
+    directions: [
+      "Futbol va Futzal",
+      "Boks va Kikboksing",
+      "Dzyudo, Sambi va Kurash",
+      "Suzish (Olimpiya basseyni)",
+      "Yengil atletika va Gimnastika"
+    ],
+    description: "Chempionlarni tayyorlovchi, eng zamonaviy yopiq suzish havzasi va stadionga ega ixtisoslashtirilgan sport maktabi.",
+    telegram: "@bosm_olmaliq",
+    instagram: "@sport_maktab_olmaliq",
+    features: ["Olimpiya basseyni", "Boks ringi", "Tibbiy nazorat xonasi"],
+    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&auto=format&fit=crop&q=80"
+  }
+];
+
+// Mashhur Olmaliq mo'ljallari
+const OLMALIQ_LANDMARKS = [
+  { name: "Metallurg madaniyat saroyi", lat: 40.846198, lng: 69.603838 },
+  { name: "Metallurg stadioni", lat: 40.844933, lng: 69.600629 },
+  { name: "Oydin savdo majmuasi", lat: 40.848200, lng: 69.598500 },
+  { name: "Raduga savdo markazi", lat: 40.860100, lng: 69.604500 },
+  { name: "Olmaliq shahar hokimiyati", lat: 40.847500, lng: 69.604000 },
+  { name: "5/1 kichik nohiya (Mikrorayon)", lat: 40.862500, lng: 69.606500 },
+  { name: "5/2 kichik nohiya (Mikrorayon)", lat: 40.870000, lng: 69.609000 },
+  { name: "Olmaliq vokzali (Temir yo'l)", lat: 40.874000, lng: 69.615000 }
+];
