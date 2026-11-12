@@ -60,6 +60,75 @@ Terminalda (PowerShell yoki CMD) loyiha papkasida quyidagilarni bajaring:
 node server.js
 ```
 
+📌 01-Vazifa: Ansible bilan Server Sozlanishi
+Texnologiyalar: Ansible, Vagrant, VirtualBox, Ubuntu, Docker, Nginx, UFW.
+Loyiha tavsifi: Vagrant yordamida ikkita virtual server (web1, web2) yaratib, ularni Ansible orqali to'liq avtomatlashtirilgan holda sozlash. 5 ta rol (common, users, ufw, docker, nginx) yaratildi.
+
+🛠 Duch kelgan muammolar va yechimlar:
+Windows Firewall va VirtualBox Host-Only tarmoq muammosi: Brauzerda server IP manzillarini (192.168.56.11) ochib bo'lmadi. Tarmoq trafigi to'sib qo'yilgan edi.
+
+Yechim: Windows Firewall'ga 80-portni ochuvchi qoida qo'shdim va muqobil ravishda Port Forwarding (localhost:8081) usulini qo'lladim.
+
+NAT qoidasi to'qnashuvi (Docker/VM): vagrant reload qilganda VirtualBox'da NAT rule already exists xatosi chiqdi.
+
+Yechim: Mavjud VM'larni vagrant destroy -f orqali to'liq tozalab, noldan vagrant up qildim. Bu eski qotib qolgan tarmoq sozlamalarini o'chirdi.
+
+YAML Sintaksis xatosi: SSH kalitni all.yml fayliga qo'shganda fayl formati buzilib, devops foydalanuvchisi yaratilmadi (no such user).
+
+Yechim: YAML'ning bo'sh joylar (indentation) qoidasini tekshirdim va faylni to'g'ri formatda qayta yozdim. verify.yml xatosiz o'tdi (failed=0).
+
+
+📌 02-Loyiha: Docker va CI/CD Asoslari (Flask ilovasi)
+Texnologiyalar: Python (Flask), Docker, GitHub Actions, Pytest.
+Loyiha tavsifi: Oddiy Flask ilovasini Docker orqali konteynerlashtirish va GitHub Actions yordamida CI/CD quvurini yaratish. Har safar kod push qilinganda avtomatik testlar ishga tushadi va Docker obrazi yig'iladi.
+
+🛠 Duch kelgan muammolar va yechimlar:
+Docker Daemon xatosi: Terminalda failed to connect to the docker API... check if the daemon is running xatosi chiqdi.
+
+Yechim: Kompyuterda Docker Desktop dasturi ishga tushirilmagan ekan. Uni fonda ishga tushirib, muammoni hal qildim.
+
+Konteyner port to'qnashuvi: docker run qilganda port allaqachon bandligi haqida xato chiqdi.
+
+Yechim: Mavjud konteynerni docker ps orqali topib, docker stop va docker rm qilib tozaladim, keyin qayta ishga tushirdim.
+
+CI/CD test xatosi: GitHub Actions'da curl orqali test qilishda 404 xatosi chiqdi.
+
+Yechim: ci-cd.yml faylida ilova ishga tushishi uchun kutish vaqtini (sleep 5) qo'shdim va to'g'ri portga (5000) so'rov yuborishni sozladim.
+
+📌 03-Loyiha: Olmaliq EduMap (Interaktiv xarita va Google Auth)
+Texnologiyalar: Node.js, Express, SQLite/PostgreSQL, Docker, Nginx, Let's Encrypt (Certbot), GitHub Actions.
+Loyiha tavsifi: Olmaliq shahridagi ta'lim muassasalarini interaktiv xaritada ko'rsatuvchi, Google akkaunt orqali tizimga kirish va ma'lumotlar bazasi bilan ishlaydigan to'liq stack veb-ilova. Serverga deploy qilingan va HTTPS bilan ta'minlangan.
+
+🛠 Duch kelgan muammolar va yechimlar:
+Google Auth va YAML formati: db.js faylida jadvallarni yaratishda sintaksis buzilib, users jadvali noto'g'ri ishladi.
+
+Yechim: Baza sxemasini to'liq qayta ko'rib chiqdim va CREATE TABLE qismlarini alohida, toza bloklarga ajratdim.
+
+Serverda Port va Reverse Proxy muammosi: Ilova Docker'da ishlayotgan bo'lsa-da, tashqaridan IP orqali ochib bo'lmadi (404 xatosi). Sababi, Docker konteyneri 3000-portda, tashqi Nginx esa 80-portda ishlayotgan edi.
+
+Yechim: Nginx'ga reverse_proxy (Caddy) va keyinchalik Nginx proxy_pass sozlamalarini kiritib, tashqi so'rovlarni ichki Docker portiga yo'naltirdim. Shuningdek, eski va ziddiyatli Nginx fayllarini o'chirib, toza konfiguratsiya yozdim.
+
+HTTPS (SSL) olishdagi qiyinchilik: IP-manzilga Let's Encrypt orqali sertifikat olishda Certbot xato berdi (IP address is not allowed).
+
+Yechim: Bepul sslip.io domen xizmatidan foydalandim (masalan: 95-216-163-105.sslip.io). Bu orqali haqiqiy domen kabi SSL sertifikatini muvaffaqiyatli oldim va saytni HTTPS'ga o'tkazdim.
+
+Yuklama testi (Load Testing) va Scaling: Sayt soniyasiga nechta so'rov ko'tarishini tekshirdim (ab buyrug'i orqali) va backend'ni 3 ta nusxada (replica) ishga tushirib, Nginx orqali yuklamani taqsimlashni (Load Balancing) sozladim.
+
+📌 04-Vazifa: PostgreSQL Zaxira Nusxasi va Tiklash
+Texnologiyalar: PostgreSQL, Bash/CLI.
+Loyiha tavsifi: PostgreSQL ma'lumotlar bazasini pg_dump yordamida zaxiralash va pg_restore orqali boshqa alohida bazaga to'liq tiklash amaliyoti.
+
+🛠 Duch kelgan muammolar va yechimlar:
+Foydalanuvchi huquqlari (Permission denied): Zaxira faylini yaratishda yoki tiklashda foydalanuvchining ruxsati yetmadi.
+
+Yechim: PostgreSQL'ning postgres superuser foydalanuvchisiga o'tib (sudo -u postgres psql), barcha amallarni to'g'ri huquqlar bilan bajardim.
+
+Jadval va qatorlar sonini solishtirish: Tiklangandan so'ng ma'lumotlar to'g'ri ko'chganiga ishonch hosil qilish kerak edi.
+
+Yechim: Ikkala bazada ham SELECT table_name, count(*) kabi SQL so'rovlarini ishlatib, barcha jadvallar va qatorlar soni bir xil ekanligini isbotladim.
+
+🏆 Xulosa
+Ushbu loyihalar davomida men Linux tizimi, tarmoq (Networking), Docker konteynerlashtirish, CI/CD quvurlari (GitHub Actions), Reverse Proxy (Nginx), SSL/HTTPS sozlash va ma'lumotlar bazasi bilan ishlash ko'nikmalarini amalda qo'lladim. Har bir xatolik men uchun yangi saboq bo'ldi va ularni bartaraf etish orqali tizimlarni barqaror ishlashini ta'minladim.
 So'ngra brauzeringizda oching:
 👉 **`http://localhost:3000`**
 
