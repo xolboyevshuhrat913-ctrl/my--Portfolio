@@ -132,5 +132,4 @@ Ushbu loyihalar davomida men Linux tizimi, tarmoq (Networking), Docker konteyner
 So'ngra brauzeringizda oching:
 👉 **`http://localhost:3000`**
 
-### 2. VS Code Live Server bilan ishga tushirish:
-Agar `Live Server` (Port 5500) orqali ochsangiz ham, xarita va barcha ma'lumotlar avtomatik tarzda to'liq ishlaydi.
+
