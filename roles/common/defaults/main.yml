@@ -9,7 +9,6 @@ common_packages:
   - unzip
   - ca-certificates
 
-# SSH xavfsizligi (drop-in fayl orqali; Ubuntu'da sshd_config.d birinchi o'qiladi)
 common_ssh_harden: true
 common_ssh_permit_root_login: "no"
 common_ssh_password_authentication: "no"
