@@ -130,6 +130,6 @@ Yechim: Ikkala bazada ham SELECT table_name, count(*) kabi SQL so'rovlarini ishl
 🏆 Xulosa
 Ushbu loyihalar davomida men Linux tizimi, tarmoq (Networking), Docker konteynerlashtirish, CI/CD quvurlari (GitHub Actions), Reverse Proxy (Nginx), SSL/HTTPS sozlash va ma'lumotlar bazasi bilan ishlash ko'nikmalarini amalda qo'lladim. Har bir xatolik men uchun yangi saboq bo'ldi va ularni bartaraf etish orqali tizimlarni barqaror ishlashini ta'minladim.
 So'ngra brauzeringizda oching:
-👉 **`http://localhost:3000`**
+👉 **`https://95-216-163-105.sslip.io`**
 
 
