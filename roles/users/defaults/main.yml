@@ -1,6 +1,5 @@
 ---
-# Har bir foydalanuvchi:
-#   name, comment, shell, groups (list), sudo_nopasswd (bool), ssh_keys (list)
+
 users_managed:
   - name: deploy
     comment: "Deploy user"
