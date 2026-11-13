@@ -5,7 +5,7 @@
       - ca-certificates
       - curl
       - gnupg
-      - python3-debian  # deb822_repository moduli uchun kerak
+      - python3-debian  
     state: present
 
 - name: Kalitlar papkasi
