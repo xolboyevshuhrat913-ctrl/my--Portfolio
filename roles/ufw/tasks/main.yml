@@ -4,7 +4,6 @@
     name: ufw
     state: present
 
-# Avval ruxsat qoidalari, keyin default deny va yoqish: SSH uzilib qolmasligi uchun.
 - name: Ruxsat qoidalarini qo'llash
   community.general.ufw:
     rule: "{{ item.rule | default('allow') }}"
