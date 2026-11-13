@@ -3,8 +3,6 @@ ufw_default_incoming: deny
 ufw_default_outgoing: allow
 ufw_logging: "low"
 
-# Diqqat: ssh uchun `limit` emas `allow` ishlatiladi, aks holda Ansible'ning
-# ko'p ulanishlari rate-limit'ga tushib qolishi mumkin.
 ufw_rules:
   - { port: "22", proto: tcp, rule: allow, comment: "SSH" }
   - { port: "80", proto: tcp, rule: allow, comment: "HTTP" }
