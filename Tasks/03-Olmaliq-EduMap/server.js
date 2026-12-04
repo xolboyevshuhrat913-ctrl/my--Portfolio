@@ -1,7 +1,11 @@
 /**
  * Olmaliq EduMap — Backend Server (Node.js & Express)
  * Ma'lumotlar bazasi (SQLite) va Google Auth tizimi bilan integratsiya qilingan
+ * 
+ * XAVFSIZLIK YANGILANISHI: Cookie maxfiy kaliti .env fayliga o'tkazildi.
  */
+
+require('dotenv').config(); // .env faylini o'qish uchun
 
 const express = require('express');
 const cors = require('cors');
@@ -12,6 +16,9 @@ const db = require('./db.js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Maxfiy kalitni .env dan olish (Agar .env bo'lmasa, xatolik bermasligi uchun zaxira kalit)
+const SESSION_SECRET = process.env.COOKIE_SECRET || 'fallback_secret_key_change_me_in_production';
+
 // Ma'lumotlar bazasini ishga tushirish
 db.initDatabase();
 
@@ -19,7 +26,7 @@ db.initDatabase();
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser('olmaliq-edumap-secret-key-2026'));
+app.use(cookieParser(SESSION_SECRET)); // Endi kalit .env dan olinadi
 
 // Oddiy sessiya aniqlash yordamchisi (Cookie or Authorization header)
 function getCurrentUser(req) {
@@ -265,7 +272,7 @@ app.post('/api/auth/google', (req, res) => {
   }
 });
 
-// 5. Tezkor Sinov Uchun Google Demo Login (Localhostda Google Client ID bo'lmaganda ham 1-bosishda kirish)
+// 6. Tezkor Sinov Uchun Google Demo Login (Localhostda Google Client ID bo'lmaganda ham 1-bosishda kirish)
 app.post('/api/auth/demo-login', (req, res) => {
   try {
     const demoAccounts = [
@@ -310,7 +317,7 @@ app.post('/api/auth/demo-login', (req, res) => {
   }
 });
 
-// 6. Joriy sessiyadagi foydalanuvchini olish
+// 7. Joriy sessiyadagi foydalanuvchini olish
 app.get('/api/auth/me', (req, res) => {
   const user = getCurrentUser(req);
   if (!user) {
@@ -334,7 +341,7 @@ app.get('/api/auth/me', (req, res) => {
   });
 });
 
-// 7. Tizimdan chiqish (Logout)
+// 8. Tizimdan chiqish (Logout)
 app.post('/api/auth/logout', (req, res) => {
   res.clearCookie('edumap_session');
   res.json({ success: true, message: "Tizimdan muvaffaqiyatli chiqildi" });
@@ -344,7 +351,7 @@ app.post('/api/auth/logout', (req, res) => {
 // SEVIMLILAR VA SHARHLAR (DATABASE CRUD)
 // ==========================================================================
 
-// 8. Foydalanuvchining saqlangan sevimli muassasalarini olish
+// 9. Foydalanuvchining saqlangan sevimli muassasalarini olish
 app.get('/api/favorites', (req, res) => {
   const user = getCurrentUser(req);
   if (!user) {
@@ -355,7 +362,7 @@ app.get('/api/favorites', (req, res) => {
   res.json({ success: true, count: favorites.length, data: favorites });
 });
 
-// 9. Sevimlilarga qo'shish / o'chirish (Toggle)
+// 10. Sevimlilarga qo'shish / o'chirish (Toggle)
 app.post('/api/favorites/toggle', (req, res) => {
   const user = getCurrentUser(req);
   if (!user) {
@@ -375,7 +382,7 @@ app.post('/api/favorites/toggle', (req, res) => {
   });
 });
 
-// 10. Muassasaga sharh va baho qoldirish
+// 11. Muassasaga sharh va baho qoldirish
 app.post('/api/reviews', (req, res) => {
   const user = getCurrentUser(req);
   if (!user) {
@@ -408,7 +415,7 @@ app.post('/api/reviews', (req, res) => {
   });
 });
 
-// 11. Tizim statistikasi
+// 12. Tizim statistikasi
 app.get('/api/stats', (req, res) => {
   try {
     const institutions = db.getAllInstitutions();
@@ -433,7 +440,7 @@ app.get('/api/stats', (req, res) => {
 // Statik frontend fayllarni tarqatish (HTML, CSS, JS)
 app.use(express.static(path.join(__dirname)));
 
-// Asosiy sahifa (SPA fallback)
+
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
