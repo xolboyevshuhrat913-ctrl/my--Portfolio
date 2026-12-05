@@ -1,0 +1,72 @@
+﻿Xolboyev Shuhrat Baxtiyor
+Kishi, 18 yosh, tug'ilgan 26 noyabr oyida 2008  
+
+
++998 (97) 6080826
+xolboyevshuhrat144@gmail.com
+telegram: @Bakhtiyorivich08
+
+
+Yashaydi: Olmaliq
+DevOps-инженер
+450 $ sizning qo'lingizda
+Mutaxassisliklar:
+* DevOps muhandisi
+
+
+Bandlik turi: to'liq ish bilan ta'minlash, yarim kunlik ish, loyiha ishi/bir martalik topshiriq
+Ish formati: ish beruvchi hududida
+Ishga borish uchun kerakli sayohat vaqti: ahamiyati yo'q
+Ta'lim
+* O'rtacha
+* Rabola
+2026
+O'rtacha
+Asosiy ko'nikmalar
+   * Tillarni bilishi
+   * O'zbek tili — Mahalliy
+   * Ko'nikmalar
+Linux; Docker; PostgreSQL; DevOps; Bash; Kubernetes; Python;CICD;Cloud;Terraform;Monitoring;Ansible
+Qo'shimcha ma'lumot
+      * Men haqimda
+
+Boshlang‘ich darajadagi DevOps muhandisi, Rabola o‘quv markazi talabasi. O‘zimning AWS EC2 serverimdagi Linux muhitida amaliyot qilaman: Docker konteynerlari, monitoring (Grafana + Loki + Promtail), Kubernetes (k3s), GitHub Actions orqali avtomatik deploy. Infratuzilmani kod bilan yozaman (Ansible, Terraform, Vagrant) va natijani har doim tekshiraman: qayta ishga tushirish, loglar, servislarning javoblari. Jamoa bilan birga o‘sa oladigan lavozim izlayapman.
+Ko‘nikmalar
+Linux: Ubuntu, Bash, Ruxsatlar, Loglar, Systemd, UFW, fail2ban,
+Skriptlar va dasturlash: Bash, Python (asoslar; Pyrogram’da Telegram bot, API tekshiruv skriptlari)
+Konteynerlar va orkestratsiya: Docker, Docker Compose (volumes, tarmoqlar, portlar), Kubernetes (k3s): Pod, Deployment, Service, rollout
+IaC va avtomatlashtirish: Ansible (inventory, playbook, templates, handlers, loops, host_vars), Terraform (provider, resource, variables, outputs, state), Vagrant
+CI/CD: GitHub Actions (SSH orqali deploy, secrets), Git, GitHub
+Monitoring: Grafana, Loki, Promtail; Prometheus va Alertmanager asoslari
+Veb va tarmoq: Nginx (reverse proxy, yuklamani balanslash), HTTPS (Certbot), OSI modeli, TCP/IP, DNS, subnetlar
+Bulut va ma’lumotlar bazasi: AWS (EC2, IAM, EBS), PostgreSQL (zaxira nusxa va tiklash), Swagger
+Loyihalar
+Nginx balanser va ikkita backend, bitta playbook bilan · Ansible, Vagrant, Nginx · 2026-yil noyabr (10 kun)
+• 4 ta Ubuntu 22.04 virtual mashinasini Vagrant orqali ko‘tardim (control, balancer, web1, web2) va ularni bitta Ansible playbook bilan sozladim: paketlar (loop), Nginx, Jinja2 shablonidan sahifalar va host_vars.
+• Upstream konfiguratsiyasi web guruhi bo‘yicha sikl orqali hosil qilinadi: yangi server inventory’ga bitta qator qo‘shish bilan qo‘shiladi. Nginx faqat konfiguratsiya o‘zgargandagina handler orqali qayta yuklanadi.
+• Natijani tekshirdim: so‘rovlar web1 va web2 o‘rtasida navbatma-navbat taqsimlanadi, playbook’ni qayta ishga tushirish hech narsani o‘zgartirmaydi (idempotentlik).
+• VirtualBox’dagi host-only adapter muammosini (drayver yo‘q edi) virtual mashinalarni internal tarmoqqa o‘tkazish orqali hal qildim.
+Telegram bot JoinHider: Docker’da deploy va CI/CD · Docker, GitHub Actions, Python · 2026-yil oktyabr – noyabr
+• Python botni (Pyrogram) Docker’ga joyladim: Dockerfile yozdim va serverda docker compose orqali ishga tushirdim.
+• GitHub Actions’da CI/CD sozladim: main branch’ga push qilinganda bot serverga SSH orqali avtomatik deploy bo‘ladi (host, foydalanuvchi va kalit uchun secrets). Pipeline 17 soniyada bajarildi.
+• «database is locked» xatosining sababini topib, bartaraf qildim (xuddi shu sessiya bilan eski jarayon parallel ishlayotgan edi).
+• Maxfiy ma’lumotlar arxiv orqali git tarixiga tushib qolganini aniqladim, tokenni va sessiyani almashtirdim, .gitignore’ni qattiqlashtirdim.
+Loglar monitoringi: Grafana + Loki + Promtail · Docker Compose · 2026-yil noyabr (8 kun)
+• Stekni o‘z serverimda ko‘tardim: Promtail loglarni yig‘adi, Loki saqlaydi, Grafana ko‘rsatadi.
+• Servislar localhost’ga bog‘langan va tashqaridan ochiq emas; stek bir haftadan ortiq uzluksiz ishlayapti.
+PostgreSQL’ni zaxira nusxadan tiklash va API testlari (Zahrodent) · PostgreSQL, Swagger · 2026-yil noyabr
+• Zaxira nusxani serverdan ko‘chirdim, vaqtinchalik PostgreSQL ko‘tardim, 13 ta jadvalni tikladim va backend’ni lokal ishga tushirdim (.env, Swagger).
+• API nega 0 ta bemorni qaytarayotganining sababini topdim: baza WIN1252 kodlashda ekan. UTF8’da qayta tikladim: 5 foydalanuvchi, 192 bemor, 2 ta tashrif.
+• Barcha GET endpoint’larni skript bilan tekshirdim (hamma javoblar 200), natijani skrinshotlar bilan hujjatlashtiryapman.
+Zahrodent loyihasini serverga joylashtirish (frontend + backend) · AWS EC2, Linux, Node.js, PostgreSQL · 2026-yil oktyabrdan hozirgacha
+• Zahrodent nomli yirik loyihani o‘z AWS EC2 serverimga joyladim: repozitoriyni SSH orqali (GitHub kaliti) klonladim, Node.js 22 o‘rnatdim va Vite + React + TypeScript’da yozilgan frontend’ni ishga tushirdim.
+• npm install vaqtidagi bog‘liqliklar to‘qnashuvini (ERESOLVE: vite va vite-imagetools versiyalari mos emas) hal qilib, loyihani ishlaydigan holatga keltirdim.
+• Loyiha serverda hozir ham ishlayapti: [sayt havolasi, ko‘rsatish mumkin bo‘lsa].
+Kubernetes (k3s) va Terraform · k3s, Terraform · 2026-yil noyabr
+• Docker konteynerlari ishlab turgan serverga k3s o‘rnatdim, node holatini tekshirdim, ilovalarni Deployment va Service’ga ko‘chiryapman.
+• Terraform: docker provayderi orqali Nginx Docker konteynerini yarataman (init, plan, apply, destroy), state bilan ishlashni o‘rgandim.
+AWS EC2’dagi boshqa ishlar (2026-yil sentyabr – oktyabr): open-source ilovalarni Docker’da joylashtirdim (Planka, Wekan, Zulip, Healthchecks, AppFlowy-Cloud, Mattermost): portlar, volumes, muhit o‘zgaruvchilari, ngrok. AWS administratorligi: IAM foydalanuvchi, EBS diskni 28 GB’dan 58 GB’gacha kengaytirish, swap.
+Ta’lim
+Rabola o‘quv markazi, DevOps va Linux yo‘nalishi, 2026-yil 1-yanvardan buyon o‘qiyapman. Linux, Bash, tarmoqlar, Docker, Kubernetes, Terraform, Ansible, monitoring va xavfsizlik, deploy (Nginx, HTTPS, PostgreSQL, CI/CD), AWS asoslari.
+Tillar
+O‘zbek tili: ona tili
